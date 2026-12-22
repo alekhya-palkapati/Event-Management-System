@@ -1,0 +1,55 @@
+/* Add Event Form */
+
+.event-form {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.event-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #263b80;
+}
+
+.event-form input,
+.event-form select,
+.event-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.event-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.event-form input:focus,
+.event-form select:focus,
+.event-form textarea:focus {
+    outline: none;
+    border-color: #263b80;
+}
+
+.event-form button {
+    width: 100%;
+    padding: 13px;
+    background: #263b80;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.event-form button:hover {
+    background: #4059a5;
+}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block specific_css %}
+  <link rel="stylesheet" href="{% static 'css/home_css.css' %}">
+    
+    {% endblock %}
+
+{% block main %}
+
+<div class="home-banner">
+    <h1>Welcome to Event Management System</h1>
+    <p>Plan, Organize and Manage Your Events Easily.</p>
+
+    <a href="{% url 'event_list' %}" class="book-btn">
+        Explore Events
+    </a>
+</div>
+
+<div class="home-info">
+    <h2>What We Offer</h2>
+
+    <div class="info-container">
+        <div class="info-card">
+            <h3>Discover Events</h3>
+            <p>Explore different events and find your favourite.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Book Tickets</h3>
+            <p>Book tickets easily for your favourite events.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Manage Events</h3>
+            <p>Organizers can create and manage their events.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

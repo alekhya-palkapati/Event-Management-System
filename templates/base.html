@@ -1,0 +1,61 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    {% block specific_css %}
+    {% endblock %}
+</head>
+
+<body>
+
+    <header>
+        <h1>Event Management System</h1>
+
+        <nav>
+          
+            {% if user.is_authenticated %}
+                <a href="{% url 'event_list' %}">Events</a>
+                {% if user.userprofile.role == 'Organizer' %}
+                    <a href="{% url 'add_event' %}">Add Event</a>
+                {% endif %}
+
+                 {% if user.userprofile.role == 'Organizer' %}
+                    <a href="{% url 'my_events' %}">My Events</a>
+                {% endif %}
+
+                
+                {% if user.userprofile.role == 'Customer' %}
+                    <a href="{% url 'my_bookings' %}">My Bookings</a>
+                {% endif %}
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-link">Logout</button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'register' %}">Register</a>
+                <a href="{% url 'login' %}">Login</a>
+
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+         
+        
+        {% block main %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Event Management System</p>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

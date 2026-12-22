@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+
+
+{% block main %}
+
+<h2>Book Your Tickets</h2>
+
+<h3>{{ event.title }}</h3>
+
+<p>Venue: {{ event.venue }}</p>
+<p>Date: {{ event.event_date }}</p>
+<p>Ticket Price: ₹{{ event.ticket_price }}</p>
+<p>Available Seats: {{ event.available_seats }}</p>
+
+{% for message in messages %}
+    <p>{{ message }}</p>
+{% endfor %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Number of Tickets</label>
+    <input type="number" name="number_of_tickets"
+           min="1" max="{{ event.available_seats }}" required>
+
+    <button type="submit">Confirm Booking</button>
+</form>
+
+{% endblock %}

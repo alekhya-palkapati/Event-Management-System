@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+ {% block specific_css %}
+ <link rel="stylesheet" href="{% static 'css/event_list_css.css' %}">
+    {% endblock %}
+
+{% block main %}
+{% if user.is_authenticated %}
+            <h1>Welcome, {{user.username|default:user.username}}</h1>
+            {% else%}
+            <h1>Welocme to Event Management System</h1>
+            {% endif %}
+<h2>Available Events</h2>
+
+{% if events %}
+
+    {% for event in events %}
+
+        <div class="event-card">
+
+            <h3>
+                <a href="{% url 'event_detail' event.id %}">{{ event.title }}
+                    </a>
+                </h3>
+
+        
+
+            <p><strong>Category:</strong> {{ event.category }}</p>
+
+            <p><strong>Venue:</strong> {{ event.venue }}</p>
+
+            <p><strong>Date:</strong> {{ event.event_date }}</p>
+
+            <p><strong>Time:</strong> {{ event.event_time }}</p>
+
+            <p><strong>Ticket Price:</strong> ₹{{ event.ticket_price }}</p>
+
+            <p><strong>Available Seats:</strong> {{ event.available_seats }}</p>
+
+            {% if event.image %}
+                <img src="{{ event.image.url }}" width="200" alt="{{ event.title }}">
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>No events available.</p>
+
+{% endif %}
+
+{% endblock %}

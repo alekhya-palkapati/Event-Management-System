@@ -1,0 +1,27 @@
+.event-detail-container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 30px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.event-detail-image {
+    flex: 0 0 350px;
+}
+
+.event-detail-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.event-detail-content {
+    flex: 1;
+    min-width: 0;
+    line-height: 2;
+    overflow-wrap: break-word;
+}

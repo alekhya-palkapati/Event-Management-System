@@ -1,0 +1,53 @@
+/* Registration page */
+
+main h2 {
+    text-align: center;
+    color: #263b80;
+    margin-bottom: 20px;
+}
+
+form {
+    width: 400px;
+    max-width: 100%;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+form label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+form input,
+form select {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+form input:focus,
+form select:focus {
+    border-color: #263b80;
+}
+
+form button {
+    width: 100%;
+    padding: 12px;
+    background-color: #263b80;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+form button:hover {
+    background-color: #4059a5;
+}

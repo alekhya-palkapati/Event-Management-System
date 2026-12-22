@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+<h2>Edit Event</h2>
+
+<form method="POST" enctype="multipart/form-data" class="add-event-form">
+    {% csrf_token %}
+
+    <label>Event Title</label>
+    <input type="text" name="title" value="{{ event.title }}" required>
+
+    <label>Description</label>
+    <textarea name="description" required>{{ event.description }}</textarea>
+
+    <label>Category</label>
+    <select name="category" required>
+        {% for value, label in event.CATEGORY_CHOICES %}
+            <option value="{{ value }}" {% if event.category == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <label>Venue</label>
+    <input type="text" name="venue" value="{{ event.venue }}" required>
+
+    <label>Event Date</label>
+    <input type="date" name="event_date" value="{{ event.event_date|date:'Y-m-d' }}" required>
+
+    <label>Event Time</label>
+    <input type="time" name="event_time" value="{{ event.event_time|time:'H:i' }}" required>
+
+    <label>Ticket Price</label>
+    <input type="number" name="ticket_price" value="{{ event.ticket_price }}" step="0.01" required>
+
+    <label>Available Seats</label>
+    <input type="number" name="available_seats" value="{{ event.available_seats }}" required>
+
+    <label>Event Image</label>
+    <input type="file" name="image" accept="image/*">
+
+    <button type="submit">Update Event</button>
+
+</form>
+
+{% endblock %}

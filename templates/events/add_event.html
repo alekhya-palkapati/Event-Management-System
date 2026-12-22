@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+ {% block specific_css %}
+ <link rel="stylesheet" href="{% static 'css/add_event_css.css' %}">
+    {% endblock %}
+
+{% block main %}
+
+<h2>Add New Event</h2>
+
+{% for message in messages %}
+    <p>{{ message }}</p>
+{% endfor %}
+
+<form method="POST" enctype="multipart/form-data" class="event-form">
+
+    {% csrf_token %}
+
+    <label>Event Title</label>
+    <input type="text" name="title" required>
+
+    <label>Description</label>
+    <textarea name="description" required></textarea>
+
+    <label>Category</label>
+    <select name="category" required>
+        <option value="">Select Category</option>
+        <option value="Food">Food Festival</option>
+        <option value="Birthday">Birthday</option>
+        <option value="Corporate">Corporate</option>
+        <option value="Concert">Concert</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <label>Venue</label>
+    <input type="text" name="venue" required>
+
+    <label>Event Date</label>
+    <input type="date" name="event_date" required>
+
+    <label>Event Time</label>
+    <input type="time" name="event_time" required>
+
+    <label>Ticket Price</label>
+    <input type="number" name="ticket_price" min="0" step="0.01" required>
+
+    <label>Available Seats</label>
+    <input type="number" name="available_seats" min="1" required>
+
+    <label>Event Image</label>
+    <input type="file" name="image" accept="image/*">
+
+    <button type="submit">Add Event</button>
+
+</form>
+
+{% endblock %}

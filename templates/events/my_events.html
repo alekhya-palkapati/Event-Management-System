@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+ {% block specific_css %}
+ <link rel="stylesheet" href="{% static 'css/my_event_css.css' %}">
+    {% endblock %}
+
+
+{% block main %}
+
+<h2>My Events</h2>
+
+<div class="event-container">
+    {% for event in events %}
+
+    <div class="event-card">
+        <div class="event-details">
+            <h3>{{ event.title }}</h3>
+            <p>{{ event.description }}</p>
+            <p><b>Category:</b> {{ event.category }}</p>
+            <p><b>Venue:</b> {{ event.venue }}</p>
+            <p><b>Date:</b> {{ event.event_date }}</p>
+            <p><b>Ticket Price:</b> ₹{{ event.ticket_price }}</p>
+            <p><b>Available Seats:</b> {{ event.available_seats }}</p>
+        </div>
+
+        {% if event.image %}
+        <img src="{{ event.image.url }}" alt="{{ event.title }}">
+        {% endif %}
+    </div>
+
+    {% empty %}
+    <p>You have not added any events yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

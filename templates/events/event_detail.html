@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+ {% block specific_css %}
+ <link rel="stylesheet" href="{% static 'css/event_detail_css.css' %}">
+    {% endblock %}
+{% block main %}
+<h2>{{ event.title }}</h2>
+
+<div class="event-detail-container">
+
+    <div class="event-detail-image">
+        {% if event.image %}
+            <img src="{{ event.image.url }}" alt="{{ event.title }}">
+        {% endif %}
+    </div>
+
+    <div class="event-detail-content">
+        <p><b>Description:</b> {{ event.description }}</p>
+        <p><b>Category:</b> {{ event.category }}</p>
+        <p><b>Venue:</b> {{ event.venue }}</p>
+        <p><b>Date:</b> {{ event.event_date }}</p>
+        <p><b>Time:</b> {{ event.event_time }}</p>
+        <p><b>Ticket Price:</b> ₹{{ event.ticket_price }}</p>
+        <p><b>Available Seats:</b> {{ event.available_seats }}</p>
+        <a href="{% url 'event_list' %}">Back to Events</a><br>
+        {% if user.is_authenticated %}
+            {% if user.userprofile.role == 'Customer' %}
+                <a href="{% url 'book_event' event.id %}" class="book-btn">Book Now</a>
+            {% endif %}
+        {% else %}
+            <a href="{% url 'login' %}" class="book-btn">Login to Book</a>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}
