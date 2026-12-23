@@ -1,0 +1,87 @@
+.ticket-container {
+    background: #f4f6fb;
+    min-height: 550px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.ticket-card {
+    background: white;
+    width: 450px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+    border-top: 5px solid #193b70;
+}
+
+.ticket-card h2 {
+    text-align: center;
+    color: #193b70;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.ticket-info {
+    background: #f1f5fb;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.ticket-info h3 {
+    color: #193b70;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.ticket-info p {
+    color: #444;
+    margin: 12px 0;
+    font-size: 15px;
+}
+
+.ticket-card label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.ticket-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.ticket-card input:focus {
+    outline: none;
+    border-color: #193b70;
+}
+
+.ticket-card button {
+    width: 100%;
+    padding: 13px;
+    background: #193b70;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.ticket-card button:hover {
+    background: #28569a;
+}
+
+.message {
+    background: #e8f5e9;
+    color: #16834a;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}

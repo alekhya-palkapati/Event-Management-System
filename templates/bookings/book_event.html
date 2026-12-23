@@ -2,31 +2,51 @@
 
 {% load static %}
 
+   {% block specific_css %}
+   
+    <link rel="stylesheet" href="{% static 'css/book_event_css.css' %}">
+    {% endblock %}
 
 
 {% block main %}
 
-<h2>Book Your Tickets</h2>
+<div class="ticket-container">
 
-<h3>{{ event.title }}</h3>
+    <div class="ticket-card">
 
-<p>Venue: {{ event.venue }}</p>
-<p>Date: {{ event.event_date }}</p>
-<p>Ticket Price: ₹{{ event.ticket_price }}</p>
-<p>Available Seats: {{ event.available_seats }}</p>
+        <h2>Book Your Tickets</h2>
 
-{% for message in messages %}
-    <p>{{ message }}</p>
-{% endfor %}
+        <div class="ticket-info">
 
-<form method="POST">
-    {% csrf_token %}
+            <h3>{{ event.title }}</h3>
 
-    <label>Number of Tickets</label>
-    <input type="number" name="number_of_tickets"
-           min="1" max="{{ event.available_seats }}" required>
+            <p><b>Venue:</b> {{ event.venue }}</p>
+            <p><b>Date:</b> {{ event.event_date }}</p>
+            <p><b>Ticket Price:</b> ₹{{ event.ticket_price }}</p>
+            <p><b>Available Seats:</b> {{ event.available_seats }}</p>
 
-    <button type="submit">Confirm Booking</button>
-</form>
+        </div>
+
+       
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Number of Tickets</label>
+
+            <input type="number"
+                   name="number_of_tickets"
+                   min="1"
+                   max="{{ event.available_seats }}"
+                   placeholder="Enter number of tickets"
+                   required>
+
+            <button type="submit">Confirm Booking</button>
+
+        </form>
+
+    </div>
+
+</div>
 
 {% endblock %}

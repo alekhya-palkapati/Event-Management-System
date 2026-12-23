@@ -1,4 +1,9 @@
 
+.event-card .event-details h3{
+    color: navy;
+    font-weight: bold;
+
+}
 .event-container {
     display: flex;
     flex-direction: column;

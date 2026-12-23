@@ -1,6 +1,11 @@
 {% extends 'base.html' %}
 
-{% block title %}My Bookings{% endblock %}
+{% load static %}
+
+   {% block specific_css %}
+   
+    <link rel="stylesheet" href="{% static 'css/my_bookings_css.css' %}">
+    {% endblock %}
 
 {% block main %}
 
